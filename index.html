@@ -3,112 +3,415 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CampusVoice — Student Workspace</title>
+
+  <title>CampusVoice | Student Workspace</title>
+
+  <!-- CSS connection -->
+  <link rel="stylesheet" href="./style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <div class="workspace">
-    <aside class="sidebar">
-      <a class="brand" href="#">
-        <span class="brand-mark">C</span>
-        <span class="brand-copy"><strong>CampusVoice</strong><small>STUDENT WORKSPACE</small></span>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div class="brand-name">
+        <strong>CampusVoice</strong>
+        <span>STUDENT WORKSPACE</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="navigation">
+      <a href="#overview" class="nav-link active">
+        <span class="nav-icon">⌂</span>
+        <span>Overview</span>
       </a>
-      <div class="nav-label">WORKSPACE</div>
-      <nav class="nav">
-        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
-        <a class="nav-link" href="#tasks"><span class="nav-icon">✓</span> My Tasks</a>
-        <a class="nav-link" href="#schedule"><span class="nav-icon">▦</span> My Schedule</a>
-        <a class="nav-link" href="#notes"><span class="nav-icon">▤</span> Quick Notes</a>
-        <a class="nav-link" href="#assistant"><span class="nav-icon">◉</span> Voice Assistant</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="offline"><span class="online-dot"></span> Offline Ready</div>
-        <div class="sidebar-foot">Made for students<br><span>CampusVoice · v1.0</span></div>
-      </div>
-    </aside>
 
-    <main class="main" id="overview">
-      <header class="mobile-header">
-        <div class="brand"><span class="brand-mark">C</span><strong>CampusVoice</strong></div>
-        <span class="offline"><span class="online-dot"></span> Ready</span>
-      </header>
-      <div class="page-top">
+      <a href="#tasks" class="nav-link">
+        <span class="nav-icon">✓</span>
+        <span>My Tasks</span>
+      </a>
+
+      <a href="#schedule" class="nav-link">
+        <span class="nav-icon">▦</span>
+        <span>My Schedule</span>
+      </a>
+
+      <a href="#notes" class="nav-link">
+        <span class="nav-icon">✎</span>
+        <span>Quick Notes</span>
+      </a>
+
+      <a href="#assistant" class="nav-link">
+        <span class="nav-icon">◉</span>
+        <span>Voice Assistant</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="offline-card">
+        <div class="offline-indicator"></div>
         <div>
-          <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
-          <h1>Hello, Student <span class="wave">✦</span></h1>
-          <p class="subheading">What would you like to get done today?</p>
+          <strong>Offline Friendly</strong>
+          <span>Made for students</span>
         </div>
-        <div class="date-chip" id="dateChip">Today</div>
       </div>
 
-      <section class="assistant-card" id="assistant">
-        <div class="assistant-content">
-          <div class="assistant-tag"><span class="tag-dot"></span> CAMPUSVOICE ASSISTANT</div>
-          <h2>Speak. I'll help you<br>organize your day.</h2>
-          <p>Use your voice to manage tasks, save notes, and stay on track.</p>
-          <div class="assistant-actions">
-            <button id="micButton" class="mic-button" type="button" aria-label="Start voice assistant"><span>🎙</span></button>
-            <div class="mic-copy"><strong>Tap to speak</strong><small id="micStatus">Ready when you are</small></div>
-          </div>
-          <div class="command-hints"><span>Try saying</span><span>“Add a task”</span><span>“Show my tasks”</span><span>“Save a note”</span></div>
-        </div>
-        <div class="assistant-visual" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="orb"><div class="orb-core"></div></div>
-          <div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <span class="visual-caption">VOICE · INTELLIGENCE · ACTION</span>
-        </div>
-        <div class="task-entry">
-          <input type="text" id="taskInput" placeholder="Add a task manually..." autocomplete="off">
-          <button id="addTaskBtn" type="button">+ Add task</button>
-        </div>
-      </section>
+      <div class="sidebar-footer">
+        CampusVoice · v1.0
+      </div>
+    </div>
 
-      <section class="stats-grid">
-        <article class="stat-card total">
-          <div class="stat-top"><span class="stat-icon">▣</span><span class="stat-caption">ALL TASKS</span></div>
-          <p>Total Tasks</p><h2 id="totalTasks">0</h2><small>Tasks in your workspace</small>
-        </article>
-        <article class="stat-card done">
-          <div class="stat-top"><span class="stat-icon">✓</span><span class="stat-caption">COMPLETED</span></div>
-          <p>Completed</p><h2 id="completedTasks">0</h2><small>Progress you've made</small>
-        </article>
-      </section>
+  </aside>
 
-      <section class="content-grid">
-        <section class="panel tasks-section" id="tasks">
-          <div class="panel-heading section-heading">
-            <div><p class="eyebrow">YOUR WORK</p><h2>My Tasks</h2></div>
-            <span class="count-pill" id="taskCount">0 tasks</span>
-          </div>
-          <div id="taskList">
-            <div class="empty-state"><div class="empty-icon">✦</div><h3>Your list is clear</h3><p>Add your first task and build momentum.</p></div>
-          </div>
-        </section>
-        <section class="panel schedule-section" id="schedule">
-          <div class="panel-heading schedule-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>My Schedule</h2></div></div>
-          <div class="schedule-grid">
-            <article class="schedule-card today-card"><div class="schedule-card-header"><span class="schedule-icon">☀</span><span class="schedule-label">TODAY</span></div><h3>Today's Plan</h3><div id="todaySchedule" class="schedule-content">No plans for today.</div></article>
-            <article class="schedule-card tomorrow-card"><div class="schedule-card-header"><span class="schedule-icon">☾</span><span class="schedule-label">TOMORROW</span></div><h3>Coming Up</h3><div id="tomorrowSchedule" class="schedule-content">No plans for tomorrow.</div></article>
-          </div>
-        </section>
-      </section>
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="overview">
 
-      <section class="panel notes-section" id="notes">
-        <div class="panel-heading"><div><p class="eyebrow">CAPTURE YOUR IDEAS</p><h2>Quick Notes</h2></div><span class="note-badge">✎ Your space</span></div>
-        <textarea id="notesInput" placeholder="Write your ideas, class notes, or anything you want to remember..." rows="5"></textarea>
-        <div class="notes-bottom"><p id="notesStatus">Your notes stay saved in this browser.</p><button id="saveNotesBtn" type="button">Save notes <span>↗</span></button></div>
-      </section>
-      <footer><span>CampusVoice</span><span>Speak. Organize. Get things done.</span></footer>
-    </main>
-  </div>
-  <script>
-    const dateChip = document.getElementById('dateChip');
-    if (dateChip) dateChip.textContent = new Intl.DateTimeFormat('en-IN', {weekday:'long', day:'numeric', month:'short'}).format(new Date());
-  </script>
-  <script src="./script.js"></script>
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>CampusVoice</span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Overview</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>CampusVoice</span>
+        </div>
+
+        <div class="profile-avatar">S</div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section">
+
+      <div class="hero-left">
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          YOUR PERSONAL STUDY SPACE
+        </div>
+
+        <h1>
+          Hello, Student
+          <span class="hero-spark">✦</span>
+        </h1>
+
+        <p class="hero-description">
+          What would you like to get done today?
+        </p>
+
+        <div class="date-chip" id="dateChip">
+          Today
+        </div>
+
+      </div>
+
+      <div class="hero-decoration">
+        <div class="decoration-circle circle-one"></div>
+        <div class="decoration-circle circle-two"></div>
+        <div class="decoration-center">✦</div>
+      </div>
+
+    </section>
+
+    <!-- VOICE ASSISTANT -->
+    <section class="assistant-section" id="assistant">
+
+      <div class="assistant-card">
+
+        <div class="assistant-card-top">
+          <div class="assistant-label">
+            <span class="assistant-label-icon">✦</span>
+            CAMPUSVOICE ASSISTANT
+          </div>
+
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            READY
+          </div>
+        </div>
+
+        <div class="assistant-main">
+
+          <div class="assistant-text">
+            <h2>Speak. I'll help you<br>organize your day.</h2>
+
+            <p>
+              Use your voice to manage tasks, save notes,
+              and stay on track.
+            </p>
+          </div>
+
+          <div class="voice-visual">
+            <div class="voice-ring ring-1"></div>
+            <div class="voice-ring ring-2"></div>
+            <div class="voice-ring ring-3"></div>
+
+            <button id="micButton" class="mic-button" aria-label="Start voice assistant">
+              <span class="mic-symbol">🎙</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="voice-status-area">
+          <div id="micStatus" class="mic-status">
+            Tap to speak
+          </div>
+
+          <div class="voice-substatus">
+            Tap the microphone to start
+          </div>
+        </div>
+
+        <div class="suggestion-area">
+          <span class="suggestion-label">TRY SAYING</span>
+
+          <div class="suggestion-chips">
+            <span class="suggestion-chip">"Add a task"</span>
+            <span class="suggestion-chip">"Show my tasks"</span>
+            <span class="suggestion-chip">"Save a note"</span>
+          </div>
+        </div>
+
+        <div class="assistant-bottom">
+          <span class="privacy-icon">◈</span>
+          Your personal assistant · Simple & smart
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- QUICK ACTION -->
+    <section class="quick-action-section">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-eyebrow">VOICE + INTELLIGENCE</div>
+          <h2>Quick Action</h2>
+        </div>
+      </div>
+
+      <div class="quick-action-card">
+        <div class="quick-action-icon">✦</div>
+
+        <div class="quick-action-input-wrapper">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Add a task manually..."
+            autocomplete="off"
+          >
+        </div>
+
+        <button id="addTaskBtn" class="add-task-button">
+          <span>+</span>
+          Add task
+        </button>
+      </div>
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+
+      <div class="stat-card stat-total">
+        <div class="stat-top">
+          <div class="stat-icon">▤</div>
+          <span class="stat-caption">ALL TASKS</span>
+        </div>
+
+        <div class="stat-number" id="totalTasks">0</div>
+        <div class="stat-description">Total tasks in your workspace</div>
+
+        <div class="stat-bottom-line"></div>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-top">
+          <div class="stat-icon">✓</div>
+          <span class="stat-caption">COMPLETED</span>
+        </div>
+
+        <div class="stat-number" id="completedTasks">0</div>
+        <div class="stat-description">Progress you've made</div>
+
+        <div class="stat-bottom-line"></div>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-top">
+          <div class="stat-icon">◷</div>
+          <span class="stat-caption">IN PROGRESS</span>
+        </div>
+
+        <div class="stat-number" id="taskCount">0</div>
+        <div class="stat-description">Tasks waiting to be done</div>
+
+        <div class="stat-bottom-line"></div>
+      </div>
+
+    </section>
+
+    <!-- TASKS -->
+    <section class="content-section" id="tasks">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-eyebrow">YOUR WORK</div>
+          <h2>My Tasks</h2>
+        </div>
+
+        <div class="section-counter">
+          <span id="taskCount">0</span> Tasks
+        </div>
+      </div>
+
+      <div class="task-container">
+        <div id="taskList" class="task-list">
+          <!-- Tasks are created by script.js -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="content-section" id="schedule">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-eyebrow">PLAN AHEAD</div>
+          <h2>My Schedule</h2>
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+
+        <div class="schedule-card today-card">
+          <div class="schedule-card-top">
+            <div class="schedule-icon">☀</div>
+            <span class="schedule-label">TODAY</span>
+          </div>
+
+          <h3>Today's Plan</h3>
+
+          <div id="todaySchedule" class="schedule-content">
+            <p>No plans for today.</p>
+          </div>
+        </div>
+
+        <div class="schedule-card tomorrow-card">
+          <div class="schedule-card-top">
+            <div class="schedule-icon">☾</div>
+            <span class="schedule-label">TOMORROW</span>
+          </div>
+
+          <h3>Coming Up</h3>
+
+          <div id="tomorrowSchedule" class="schedule-content">
+            <p>No plans for tomorrow.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NOTES -->
+    <section class="content-section" id="notes">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-eyebrow">CAPTURE YOUR IDEAS</div>
+          <h2>Quick Notes</h2>
+        </div>
+
+        <div class="notes-badge">
+          <span>✎</span>
+          Your space
+        </div>
+      </div>
+
+      <div class="notes-card">
+
+        <div class="notes-toolbar">
+          <span class="notes-toolbar-icon">✎</span>
+          <span>Personal notes</span>
+          <span class="notes-saved-indicator">Saved locally</span>
+        </div>
+
+        <textarea
+          id="notesInput"
+          placeholder="Write your thoughts, ideas, reminders..."
+          rows="8"
+        ></textarea>
+
+        <div class="notes-bottom">
+
+          <div id="notesStatus" class="notes-status">
+            Your notes stay saved in this browser.
+          </div>
+
+          <button id="saveNotesBtn" class="save-notes-button">
+            Save notes
+            <span>↗</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <div class="footer-brand">
+        <span class="footer-brand-icon">C</span>
+        <span>CampusVoice</span>
+      </div>
+
+      <p>Speak. Organize. Get things done.</p>
+
+      <span class="footer-version">STUDENT WORKSPACE · V1.0</span>
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+  // Display current date
+  const dateChip = document.getElementById("dateChip");
+
+  if (dateChip) {
+    const today = new Date();
+
+    const options = {
+      weekday: "long",
+      day: "numeric",
+      month: "short"
+    };
+
+    dateChip.textContent = today.toLocaleDateString("en-IN", options);
+  }
+</script>
+
+<script src="./script.js"></script>
+
 </body>
 </html>
