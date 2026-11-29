@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusVoice</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h1>CampusVoice</h1>
+          <p>YOUR PERSONAL STUDY SPACE</p>
+        </div>
+      </div>
+
+      <div class="status">● Offline Ready</div>
+    </header>
+
+    <section class="welcome">
+      <h2>Hello, Student 👋</h2>
+      <p>What do you want to get done today?</p>
+    </section>
+
+    <section class="voice-card">
+      <div class="voice-label">VOICE ASSISTANT</div>
+      <h2>Speak. I'll help you organize.</h2>
+      <p>Add tasks or notes using your voice or typing.</p>
+
+      <div class="mic-container">
+        <button id="micButton" class="mic-button" type="button">🎙️</button>
+      </div>
+
+      <p class="mic-caption" id="micStatus">Tap the microphone to start</p>
+
+      <div class="task-input-container">
+        <input type="text" id="taskInput" placeholder="Type a task here..." autocomplete="off">
+        <button id="addTaskBtn" type="button">Add</button>
+      </div>
+    </section>
+
+    <!-- DAILY SCHEDULE -->
+    <section class="schedule-section">
+
+      <div class="schedule-heading">
+        <h2>My Schedule</h2>
+        <p>Your daily overview</p>
+      </div>
+
+      <div class="schedule-grid">
+
+        <div class="schedule-card today-card">
+          <div class="schedule-card-header">
+            <span class="schedule-icon">☀️</span>
+            <span class="schedule-label">TODAY</span>
+          </div>
+
+          <h3>Today's Plan</h3>
+          <div id="todaySchedule" class="schedule-content">
+            No plans for today.
+          </div>
+        </div>
+
+        <div class="schedule-card tomorrow-card">
+          <div class="schedule-card-header">
+            <span class="schedule-icon">🌙</span>
+            <span class="schedule-label">TOMORROW</span>
+          </div>
+
+          <h3>Coming Up</h3>
+          <div id="tomorrowSchedule" class="schedule-content">
+            No plans for tomorrow.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TASK STATS -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <p>Total Tasks</p>
+        <h2 id="totalTasks">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <p>Completed</p>
+        <h2 id="completedTasks">0</h2>
+      </div>
+    </section>
+
+    <!-- TASK LIST -->
+    <section class="tasks-section">
+      <div class="section-heading">
+        <h2>My Tasks</h2>
+        <span id="taskCount">0 tasks</span>
+      </div>
+
+      <div id="taskList">
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h3>No tasks yet</h3>
+          <p>Add your first task and start being productive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NOTES -->
+    <section class="notes-section">
+      <h2>Quick Notes</h2>
+
+      <textarea
+        id="notesInput"
+        placeholder="Write your ideas or class notes here..."
+        rows="5"
+      ></textarea>
+
+      <button id="saveNotesBtn" type="button">Save Notes</button>
+
+      <p id="notesStatus"></p>
+    </section>
+
+    <footer>
+      <p>Made for students, with ❤️</p>
+      <p>CampusVoice • Student productivity</p>
+    </footer>
+
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
